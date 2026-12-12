@@ -64,6 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var escapeHotKey: EventHotKeyRef?
     private var escapeHotKeyHandler: EventHandlerRef?
     private var didFullSBS = false
+    private var userPickedScreen = false
 
     // MARK: - Lifecycle
 
@@ -307,7 +308,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
 
         var index = screens.firstIndex(where: DisplaySupport.isRokid) ?? 0
-        if let previous, let match = screens.firstIndex(where: { DisplaySupport.id(of: $0) == previous }) {
+        if userPickedScreen,
+           let previous,
+           let match = screens.firstIndex(where: { DisplaySupport.id(of: $0) == previous }) {
             index = match
         }
         if !screens.isEmpty {
@@ -318,6 +321,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func screenSelectionChanged() {
+        userPickedScreen = true
         refreshModes()
         updateStatus()
     }
@@ -381,7 +385,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return DisplaySupport.glasses
         }
         let index = popup.indexOfSelectedItem
-        guard index >= 0, index < screens.count else { return screens.first }
+        guard index >= 0, index < screens.count else {
+            return DisplaySupport.glasses ?? screens.first
+        }
         return screens[index]
     }
 
