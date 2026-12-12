@@ -14,7 +14,7 @@ RokidCast is a spatial 3D toolkit for Rokid Max on macOS: casting, side-by-side 
 IMU head tracking, real-time depth 2D→3D, and turning your whole screen into 3D.
 
 <p align="center">
-  <img src="docs/images/ui.png" width="560" alt="RokidCast control panel">
+  <img src="docs/images/ui-en.png" width="560" alt="RokidCast control panel">
 </p>
 
 ## One click, 3D
@@ -46,7 +46,7 @@ IMU head tracking, real-time depth 2D→3D, and turning your whole screen into 3
 
 | Control panel | SBS 3D test |
 |---|---|
-| ![](docs/images/ui.png) | ![](docs/images/sbs-test.png) |
+| ![](docs/images/ui-en.png) | ![](docs/images/sbs-test.png) |
 | **Head-tracked 3D** | **First-person game view** |
 | ![](docs/images/head3d.jpg) | ![](docs/images/game.jpg) |
 | **Real-time 2D→3D video** | |
