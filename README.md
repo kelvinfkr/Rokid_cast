@@ -133,8 +133,20 @@ Protocol details: [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 ## Authors
 
-- Kairui Feng (SII)
-- Mask Yuan (SII)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/avatar-kairui.png" width="96" alt="Kairui Feng"><br>
+      <b>Kairui Feng</b><br>
+      <a href="https://github.com/kelvinfkr">@kelvinfkr</a> · SII
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/avatar-mask.png" width="96" alt="Mask Yuan"><br>
+      <b>Mask Yuan</b><br>
+      <a href="https://github.com/maskyuanzh">@maskyuanzh</a> · SII
+    </td>
+  </tr>
+</table>
 
 ## License
 

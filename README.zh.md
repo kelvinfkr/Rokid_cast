@@ -130,8 +130,20 @@ RokidCast 会抓 Mac 屏、投到眼镜；你在 Mac 屏上正常用触控板和
 
 ## 作者
 
-- 冯恺睿 Kairui Feng（SII）
-- Mask Yuan（SII）
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/avatar-kairui.png" width="96" alt="Kairui Feng"><br>
+      <b>冯恺睿 Kairui Feng</b><br>
+      <a href="https://github.com/kelvinfkr">@kelvinfkr</a> · SII
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/avatar-mask.png" width="96" alt="Mask Yuan"><br>
+      <b>Mask Yuan</b><br>
+      <a href="https://github.com/maskyuanzh">@maskyuanzh</a> · SII
+    </td>
+  </tr>
+</table>
 
 ## 许可
 
