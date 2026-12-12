@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+![License: Play Only](https://img.shields.io/badge/license-Play%20Only-red)
+
 **打开软件，Mac 屏幕直接变 3D；眼镜自动切到 3D，退出自动回 2D。**
 
 RokidCast 是 macOS 上的 **Rokid Max 空间 3D 工具箱**：投屏、左右眼 3D、IMU 头部追踪、
@@ -123,5 +125,9 @@ RokidCast 会抓 Mac 屏、投到眼镜；你在 Mac 屏上正常用触控板和
 
 ## 许可
 
-代码 MIT，见 [LICENSE](LICENSE)。第三方素材与模型见 [NOTICE](NOTICE)。
+**只能玩。** 代码采用 [RokidCast 仅限娱乐许可证](LICENSE)：可以自己跑、自己改、自己学，
+但**不能商用、不能重新分发、不能训练 AI、不能用于生产或安全关键场景**，也没有任何担保——
+它是个玩具，可能把眼镜搞坏。
+
+第三方素材/模型仍按各自许可，见 [NOTICE](NOTICE)。
 本项目与 Rokid 官方无关。

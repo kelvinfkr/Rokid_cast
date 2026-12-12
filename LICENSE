@@ -1,21 +1,75 @@
-MIT License
-
+RokidCast Play-Only License (RPL) v1.0
 Copyright (c) 2026 RokidCast contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This is a toy. Play with it. Do not build a business, a product, or a weapon on it.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to use, copy,
+modify, and experiment with the Software solely for personal, non-commercial
+entertainment and learning ("Playing"), subject to the conditions below.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. PLAY ONLY
+   You may run the Software only on hardware you own or control, for your own
+   personal amusement, learning, and non-commercial research. If you are unsure
+   whether a use counts as Playing, it does not.
+
+2. NO COMMERCIAL USE
+   You may not use the Software, in whole or in part, for any commercial
+   purpose. This includes, without limitation: selling it; bundling it with a
+   product; using it in a paid service, client work, or internal business
+   operations; monetised videos or streams; advertising; crypto/NFT/"web3"
+   schemes; or any other attempt to make money from it.
+
+3. NO PRODUCTION, SAFETY-CRITICAL, OR SURVEILLANCE USE
+   The Software is not a product. Do not use it in production, medical,
+   safety-critical, industrial, military, surveillance, automotive, aviation,
+   or any environment where a failure could injure someone, damage property,
+   or violate someone's privacy.
+
+4. NO REDISTRIBUTION
+   You may not redistribute, sublicense, publish, or make the Software
+   available as a package, binary, container, installer, service, or derivative
+   work. The only exceptions are:
+   (a) unmodified copies shared for personal Playing, with this licence intact;
+   (b) forks on a public code host for personal Playing, keeping this licence
+       and clearly attributing the original project.
+
+5. NO AI TRAINING
+   You may not use the Software, its source, its outputs, or any recording of
+   it to train, fine-tune, evaluate, or benchmark machine-learning models.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. The authors do not
+   promise that the Software works, is safe, or will not brick, overheat,
+   damage, or otherwise ruin your glasses, your Mac, your eyes, or your day.
+
+7. LIMITATION OF LIABILITY
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+   DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+   OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OR OTHER DEALINGS IN THE SOFTWARE. You accept that flashing firmware,
+   switching display modes, or running experimental 3D pipelines can have
+   consequences, and those consequences are yours.
+
+8. TERMINATION
+   Any breach of this licence immediately terminates your rights. On
+   termination you must stop using the Software and delete all copies.
+
+9. THIRD-PARTY COMPONENTS
+   This licence applies only to the original RokidCast code. Third-party
+   components, sample media, and models remain under their own licences as
+   described in NOTICE. Nothing here grants rights to them.
+
+10. NO TRADEMARK RIGHTS
+    "Rokid", "Rokid Max", and related marks belong to Rokid Corporation Ltd.
+    This project is unofficial and is not affiliated with or endorsed by Rokid.
+
+11. PERMISSION FOR MORE
+    If you want to do anything beyond Playing, ask the authors for written
+    permission first. Do not assume silence is permission.
+
+This is not an OSI-approved open-source licence. The Software is
+source-available, play-only, and provided without any promise of fitness for
+any purpose whatsoever.

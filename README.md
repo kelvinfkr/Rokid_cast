@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh.md)
 
+![License: Play Only](https://img.shields.io/badge/license-Play%20Only-red)
+
 **Open it and your Mac screen turns 3D. The glasses switch to 3D automatically, and back to 2D when you exit.**
 
 RokidCast is a spatial 3D toolkit for Rokid Max on macOS: casting, side-by-side 3D,
@@ -126,5 +128,10 @@ Protocol details: [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 ## License
 
-MIT for the code — see [LICENSE](LICENSE). Third-party assets and models: [NOTICE](NOTICE).
+**Play only.** The code is source-available under the
+[RokidCast Play-Only License](LICENSE): run it, modify it, learn from it — but
+no commercial use, no redistribution, no AI training, no production or
+safety-critical use, and no warranty. It is a toy; it may brick your glasses.
+
+Third-party assets and models keep their own licences — see [NOTICE](NOTICE).
 Not affiliated with Rokid.

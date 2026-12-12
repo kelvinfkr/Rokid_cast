@@ -1,5 +1,9 @@
 RokidCast — third-party notices
 
+The original RokidCast code is licensed under the RokidCast Play-Only License
+(see LICENSE). The third-party items below remain under their own licences;
+nothing in the Play-Only License grants rights to them.
+
 1. Depth Anything V2 Small (Core ML conversion)
    - Model: https://huggingface.co/mrgnw/depth-anything-v2-coreml
    - Original: https://github.com/DepthAnything/Depth-Anything-V2
