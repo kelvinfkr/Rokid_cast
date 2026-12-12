@@ -171,7 +171,7 @@ final class TestPatternView: NSView {
         (modeLine as NSString).draw(
             at: NSPoint(x: 24, y: bandY + 14 + base * 1.6), withAttributes: subAttrs)
 
-        let right = "ESC 退出   ·   frames \(frames)"
+        let right = "\(L10n.s("ESC 退出"))   ·   frames \(frames)"
         let rightSize = (right as NSString).size(withAttributes: subAttrs)
         (right as NSString).draw(
             at: NSPoint(x: b.width - rightSize.width - 24, y: bandY + 14), withAttributes: subAttrs)

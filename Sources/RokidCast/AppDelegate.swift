@@ -8,16 +8,16 @@ enum CastKind: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .pattern: return "测试图"
-        case .image: return "图片"
-        case .video: return "视频"
-        case .sbs: return "3D（左右）"
-        case .head3d: return "头动 3D"
-        case .game: return "游戏视角"
-        case .depth: return "2D→3D 实时"
-        case .screen: return "屏幕 3D 实时"
-        case .text: return "文字"
-        case .color: return "纯色"
+        case .pattern: return L10n.s("测试图")
+        case .image: return L10n.s("图片")
+        case .video: return L10n.s("视频")
+        case .sbs: return L10n.s("3D（左右）")
+        case .head3d: return L10n.s("头动 3D")
+        case .game: return L10n.s("游戏视角")
+        case .depth: return L10n.s("2D→3D 实时")
+        case .screen: return L10n.s("屏幕 3D 实时")
+        case .text: return L10n.s("文字")
+        case .color: return L10n.s("纯色")
         }
     }
 }
@@ -65,6 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var escapeHotKeyHandler: EventHandlerRef?
     private var didFullSBS = false
     private var userPickedScreen = false
+    private var languagePopup: NSPopUpButton!
 
     // MARK: - Lifecycle
 
@@ -110,20 +111,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let appItem = NSMenuItem()
         mainMenu.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "关于 RokidCast",
+        appMenu.addItem(withTitle: L10n.s("关于 RokidCast"),
                         action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
                         keyEquivalent: "")
         appMenu.addItem(.separator())
-        let stopItem = NSMenuItem(title: "停止投屏", action: #selector(stopCastAction), keyEquivalent: ".")
+        let stopItem = NSMenuItem(title: L10n.s("停止投屏"), action: #selector(stopCastAction), keyEquivalent: ".")
         stopItem.keyEquivalentModifierMask = [.command]
         stopItem.target = self
         appMenu.addItem(stopItem)
         appMenu.addItem(.separator())
-        let resetItem = NSMenuItem(title: "切回 2D", action: #selector(reset2DAction), keyEquivalent: "0")
+        let resetItem = NSMenuItem(title: L10n.s("切回 2D"), action: #selector(reset2DAction), keyEquivalent: "0")
         resetItem.target = self
         appMenu.addItem(resetItem)
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "退出 RokidCast",
+        appMenu.addItem(withTitle: L10n.s("退出 RokidCast"),
                         action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
@@ -137,15 +138,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             contentRect: NSRect(x: 0, y: 0, width: 560, height: 460),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered, defer: false)
-        window.title = "RokidCast · 投到 Rokid Max"
+        window.title = L10n.s("RokidCast · 投到 Rokid Max")
         window.delegate = self
         window.isReleasedWhenClosed = false
 
         let title = textLabel("RokidCast", size: 24, weight: .bold)
-        let subtitle = textLabel("把选定的内容全屏投到 Rokid Max 眼镜上",
+        let subtitle = textLabel(L10n.s("把选定的内容全屏投到 Rokid Max 眼镜上"),
                                  size: 12, color: .secondaryLabelColor)
 
-        deviceStatus = textLabel("正在检测…", size: 12)
+        deviceStatus = textLabel(L10n.s("正在检测…"), size: 12)
         deviceStatus.maximumNumberOfLines = 2
         deviceStatus.lineBreakMode = .byWordWrapping
         modeStatus = textLabel("", size: 11, color: .secondaryLabelColor)
@@ -155,13 +156,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         screenPopup.action = #selector(screenSelectionChanged)
         screenPopup.widthAnchor.constraint(equalToConstant: 300).isActive = true
 
-        let refreshButton = NSButton(title: "刷新", target: self, action: #selector(refreshDisplays))
+        let refreshButton = NSButton(title: L10n.s("刷新"), target: self, action: #selector(refreshDisplays))
         refreshButton.bezelStyle = .rounded
 
         modePopup = NSPopUpButton(frame: .zero, pullsDown: false)
         modePopup.widthAnchor.constraint(equalToConstant: 250).isActive = true
 
-        let applyModeButton = NSButton(title: "应用", target: self, action: #selector(applyModeAction))
+        let applyModeButton = NSButton(title: L10n.s("应用"), target: self, action: #selector(applyModeAction))
         applyModeButton.bezelStyle = .rounded
 
         kindPopup = NSPopUpButton(frame: .zero, pullsDown: false)
@@ -170,40 +171,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         kindPopup.action = #selector(kindChanged)
         kindPopup.widthAnchor.constraint(equalToConstant: 200).isActive = true
 
-        auto3DCheckbox = NSButton(checkboxWithTitle: "自动切 3D（SBS）", target: nil, action: nil)
+        auto3DCheckbox = NSButton(checkboxWithTitle: L10n.s("自动切 3D（SBS）"), target: nil, action: nil)
         auto3DCheckbox.state = .on
-        let reset2DButton = NSButton(title: "切回 2D", target: self, action: #selector(reset2DAction))
+        let reset2DButton = NSButton(title: L10n.s("切回 2D"), target: self, action: #selector(reset2DAction))
         reset2DButton.bezelStyle = .rounded
 
-        fileButton = NSButton(title: "选择图片…", target: self, action: #selector(chooseFileAction))
+        fileButton = NSButton(title: L10n.s("选择图片…"), target: self, action: #selector(chooseFileAction))
         fileButton.bezelStyle = .rounded
-        fileLabel = textLabel("未选择", size: 12, color: .secondaryLabelColor)
+        fileLabel = textLabel(L10n.s("未选择"), size: 12, color: .secondaryLabelColor)
         fileLabel.lineBreakMode = .byTruncatingMiddle
         fileLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        fileRow = makeRow([rowLabel("文件"), fileButton, fileLabel])
+        fileRow = makeRow([rowLabel(L10n.s("文件")), fileButton, fileLabel])
 
         textField = NSTextField()
-        textField.placeholderString = "输入要投屏的文字…"
+        textField.placeholderString = L10n.s("输入要投屏的文字…")
         textField.font = .systemFont(ofSize: 13)
         textField.widthAnchor.constraint(equalToConstant: 420).isActive = true
-        textRow = makeRow([rowLabel("文字"), textField])
+        textRow = makeRow([rowLabel(L10n.s("文字")), textField])
 
         colorWell = NSColorWell()
         colorWell.color = .systemTeal
         colorWell.widthAnchor.constraint(equalToConstant: 44).isActive = true
-        colorRow = makeRow([rowLabel("颜色"), colorWell,
-                            textLabel("点击色块选择颜色", size: 12, color: .secondaryLabelColor)])
+        colorRow = makeRow([rowLabel(L10n.s("颜色")), colorWell,
+                            textLabel(L10n.s("点击色块选择颜色"), size: 12, color: .secondaryLabelColor)])
 
-        startButton = NSButton(title: "开始投屏", target: self, action: #selector(startCastAction))
+        startButton = NSButton(title: L10n.s("开始投屏"), target: self, action: #selector(startCastAction))
         startButton.bezelStyle = .rounded
         startButton.bezelColor = .controlAccentColor
         startButton.widthAnchor.constraint(equalToConstant: 130).isActive = true
-        stopButton = NSButton(title: "停止", target: self, action: #selector(stopCastAction))
+        stopButton = NSButton(title: L10n.s("停止"), target: self, action: #selector(stopCastAction))
         stopButton.bezelStyle = .rounded
         stopButton.widthAnchor.constraint(equalToConstant: 90).isActive = true
         stopButton.isEnabled = false
 
-        hintLabel = textLabel("投屏时按 ESC 或 ⌘. 退出；控制面板会留在后台。",
+        hintLabel = textLabel(L10n.s("投屏时按 ESC 或 ⌘. 退出；控制面板会留在后台。"),
                               size: 11, color: .tertiaryLabelColor)
         hintLabel.maximumNumberOfLines = 2
         hintLabel.lineBreakMode = .byWordWrapping
@@ -218,6 +219,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         statusStack.alignment = .leading
         statusStack.spacing = 2
 
+        let languages: [AppLanguage] = [.system, .chinese, .english]
+        languagePopup = NSPopUpButton(frame: .zero, pullsDown: false)
+        for language in languages { languagePopup.addItem(withTitle: language.menuTitle) }
+        languagePopup.selectItem(at: languages.firstIndex(of: AppLanguage.current) ?? 0)
+        languagePopup.target = self
+        languagePopup.action = #selector(languageChanged)
+        languagePopup.widthAnchor.constraint(equalToConstant: 220).isActive = true
+        let languageLabel = textLabel("Language", size: 11, color: .secondaryLabelColor)
+        languageLabel.alignment = .right
+        languageLabel.widthAnchor.constraint(equalToConstant: 52).isActive = true
+
         let stack = NSStackView()
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -228,10 +240,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         stack.setCustomSpacing(14, after: header)
         stack.addArrangedSubview(statusStack)
         stack.addArrangedSubview(separator())
-        stack.addArrangedSubview(makeRow([rowLabel("显示器"), screenPopup, refreshButton]))
-        stack.addArrangedSubview(makeRow([rowLabel("分辨率"), modePopup, applyModeButton]))
+        stack.addArrangedSubview(makeRow([languageLabel, languagePopup]))
+        stack.addArrangedSubview(makeRow([rowLabel(L10n.s("显示器")), screenPopup, refreshButton]))
+        stack.addArrangedSubview(makeRow([rowLabel(L10n.s("分辨率")), modePopup, applyModeButton]))
         stack.addArrangedSubview(separator())
-        stack.addArrangedSubview(makeRow([rowLabel("内容"), kindPopup]))
+        stack.addArrangedSubview(makeRow([rowLabel(L10n.s("内容")), kindPopup]))
         stack.addArrangedSubview(makeRow([rowLabel("3D"), auto3DCheckbox, reset2DButton]))
         stack.addArrangedSubview(fileRow)
         stack.addArrangedSubview(textRow)
@@ -274,7 +287,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func rowLabel(_ string: String) -> NSTextField {
         let label = textLabel(string, size: 12, color: .secondaryLabelColor)
         label.alignment = .right
-        label.widthAnchor.constraint(equalToConstant: 52).isActive = true
+        label.widthAnchor.constraint(equalToConstant: 72).isActive = true
         return label
     }
 
@@ -341,19 +354,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func updateStatus() {
         guard let screen = selectedScreen() else {
-            deviceStatus.stringValue = "未找到可用显示器"
+            deviceStatus.stringValue = L10n.s("未找到可用显示器")
             modeStatus.stringValue = ""
             return
         }
         let isRokid = DisplaySupport.isRokid(screen)
         deviceStatus.stringValue = isRokid
-            ? "已连接：\(screen.localizedName)"
-            : "当前屏幕：\(screen.localizedName)（未检测到 Rokid）"
+            ? L10n.f("已连接：%@", screen.localizedName)
+            : L10n.f("当前屏幕：%@（未检测到 Rokid）", screen.localizedName)
         deviceStatus.textColor = isRokid ? .labelColor : .systemOrange
 
         let current = DisplaySupport.currentMode(of: screen)
         let top = DisplaySupport.modes(of: screen).first
-        modeStatus.stringValue = "当前 \(current?.label ?? "?") · 可用上限 \(top?.label ?? "?")"
+        modeStatus.stringValue = L10n.f("当前 %@ · 可用上限 %@", current?.label ?? "?", top?.label ?? "?")
+    }
+
+    @objc private func languageChanged() {
+        let languages: [AppLanguage] = [.system, .chinese, .english]
+        let index = languagePopup.indexOfSelectedItem
+        guard index >= 0, index < languages.count else { return }
+        AppLanguage.current = languages[index]
+        rebuildControlWindow()
+    }
+
+    private func rebuildControlWindow() {
+        let old = controlWindow
+        controlWindow = nil
+        buildMenu()
+        buildControlWindow()
+        refreshDisplays()
+        old?.orderOut(nil)
+        old?.close()
     }
 
     @objc private func applyModeAction() {
@@ -364,9 +395,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let target = modes[index]
         if DisplaySupport.apply(target, to: screen) {
             refreshDisplays()
-            hintLabel.stringValue = "已切换到 \(target.label)。"
+            hintLabel.stringValue = L10n.f("已切换到 %@。", target.label)
         } else {
-            showAlert("切换失败", "无法把显示器切到 \(target.label)。")
+            showAlert(L10n.s("切换失败"), L10n.f("无法把显示器切到 %@。", target.label))
         }
     }
 
@@ -406,31 +437,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         textRow.isHidden = kind != .text
         colorRow.isHidden = kind != .color
         switch kind {
-        case .image: fileButton.title = "选择图片…"
-        case .sbs: fileButton.title = "选择 3D 视频…"
-        case .depth: fileButton.title = "选择 2D 视频…"
-        default: fileButton.title = "选择视频…"
+        case .image: fileButton.title = L10n.s("选择图片…")
+        case .sbs: fileButton.title = L10n.s("选择 3D 视频…")
+        case .depth: fileButton.title = L10n.s("选择 2D 视频…")
+        default: fileButton.title = L10n.s("选择视频…")
         }
         if !needsFile {
             selectedFileURL = nil
-            fileLabel.stringValue = "未选择"
+            fileLabel.stringValue = L10n.s("未选择")
         }
         switch kind {
         case .sbs:
-            hintLabel.stringValue = "SBS：开始投屏后自动切 3D，停止自动回 2D；失败时长按亮度键约 2 秒。"
+            hintLabel.stringValue = L10n.s("SBS：开始投屏后自动切 3D，停止自动回 2D；失败时长按亮度键约 2 秒。")
         case .head3d:
-            hintLabel.stringValue = "头动 3D：戴上后左右转头换视角；R 重置，ESC 退出。"
+            hintLabel.stringValue = L10n.s("头动 3D：戴上后左右转头换视角；R 重置，ESC 退出。")
         case .game:
-            hintLabel.stringValue = "游戏视角：第一人称无限隧道，头动看四周；R 重置，ESC 退出。"
+            hintLabel.stringValue = L10n.s("游戏视角：第一人称无限隧道，头动看四周；R 重置，ESC 退出。")
         case .depth:
-            hintLabel.stringValue = "2D→3D 实时：普通视频实时深度转 SBS；[ ] 调强度，ESC 退出。"
+            hintLabel.stringValue = L10n.s("2D→3D 实时：普通视频实时深度转 SBS；[ ] 调强度，ESC 退出。")
         case .screen:
-            hintLabel.stringValue = "屏幕 3D：实时抓屏转 3D；首次需屏幕录制权限，[ ] 调强度。"
+            hintLabel.stringValue = L10n.s("屏幕 3D：实时抓屏转 3D；首次需屏幕录制权限，[ ] 调强度。")
         default:
-            hintLabel.stringValue = "投屏时按 ESC 或 ⌘. 退出；控制面板会留在后台。"
+            hintLabel.stringValue = L10n.s("投屏时按 ESC 或 ⌘. 退出；控制面板会留在后台。")
         }
         if kind == .sbs {
-            fileLabel.stringValue = selectedFileURL?.lastPathComponent ?? "未选择"
+            fileLabel.stringValue = selectedFileURL?.lastPathComponent ?? L10n.s("未选择")
         }
     }
 
@@ -449,7 +480,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc private func startCastAction() {
         guard let screen = selectedScreen() else {
-            showAlert("没有可用的显示器", "请先连接 Rokid Max。")
+            showAlert(L10n.s("没有可用的显示器"), L10n.s("请先连接 Rokid Max。"))
             return
         }
         let kind = selectedKind()
@@ -461,20 +492,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         switch kind {
         case .image:
             guard let url = selectedFileURL, let loaded = NSImage(contentsOf: url) else {
-                showAlert("请选择图片", "先点击“选择图片…”再开始投屏。")
+                showAlert(L10n.s("请选择图片"), L10n.s("先点击“选择图片…”再开始投屏。"))
                 return
             }
             image = loaded
         case .video, .sbs, .depth:
             guard let url = selectedFileURL, FileManager.default.fileExists(atPath: url.path) else {
-                showAlert("请选择视频", "先选择要播放的视频文件。")
+                showAlert(L10n.s("请选择视频"), L10n.s("先选择要播放的视频文件。"))
                 return
             }
             videoURL = url
         case .text:
             text = textField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else {
-                showAlert("请输入文字", "文字内容不能为空。")
+                showAlert(L10n.s("请输入文字"), L10n.s("文字内容不能为空。"))
                 return
             }
         case .color, .pattern, .head3d, .game, .screen:
@@ -486,7 +517,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 videoURL: videoURL, text: text, color: color) {
             updateCastState(true)
         } else if kind == .head3d {
-            showAlert("无法读取 IMU", "请确认 Rokid Max 已连接，且没有其他程序独占 HID。")
+            showAlert(L10n.s("无法读取 IMU"), L10n.s("请确认 Rokid Max 已连接，且没有其他程序独占 HID。"))
         }
     }
 
@@ -504,7 +535,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let mode = DisplaySupport.currentMode(of: screen)
             let view = TestPatternView(
                 device: "\(screen.localizedName) \(Int(frame.width))×\(Int(frame.height))",
-                mode: "mode \(mode?.width ?? 0)×\(mode?.height ?? 0) @ \(mode?.refresh ?? 0) Hz · grid \(frame.width >= 1600 ? 160 : 120) · ESC 退出")
+                mode: "mode \(mode?.width ?? 0)×\(mode?.height ?? 0) @ \(mode?.refresh ?? 0) Hz · grid \(frame.width >= 1600 ? 160 : 120) · \(L10n.s("ESC 退出"))")
             patternView = view
             content = view
         case .image:
@@ -530,7 +561,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     videoView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
                 ])
 
-                let banner = BannerView(text: "SBS 3D · 自动切换中；若未生效请长按亮度键 2 秒")
+                let banner = BannerView(text: L10n.s("SBS 3D · 自动切换中；若未生效请长按亮度键 2 秒"))
                 banner.translatesAutoresizingMaskIntoConstraints = false
                 container.addSubview(banner)
                 NSLayoutConstraint.activate([
@@ -575,8 +606,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 screenView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             ])
             let banner = BannerView(text: multiDisplay
-                ? "屏幕 3D · 抓 Mac 屏投到眼镜 · 在 Mac 屏上正常操作 · ESC 退出"
-                : "单屏：仅观看，无法准确点击 · 开盖/接副屏后可边操作边看 · ESC 退出")
+                ? L10n.s("屏幕 3D · 抓 Mac 屏投到眼镜 · 在 Mac 屏上正常操作 · \(L10n.s("ESC 退出"))")
+                : L10n.s("单屏：仅观看，无法准确点击 · 开盖/接副屏后可边操作边看 · \(L10n.s("ESC 退出"))"))
             banner.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(banner)
             NSLayoutConstraint.activate([
@@ -606,7 +637,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 depthView.topAnchor.constraint(equalTo: container.topAnchor),
                 depthView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             ])
-            let banner = BannerView(text: "2D→3D 实时 · 模型预热约 7 秒 · [ ] 调立体强度 · ESC 退出")
+            let banner = BannerView(text: L10n.s("2D→3D 实时 · 模型预热约 7 秒 · [ ] 调立体强度 · \(L10n.s("ESC 退出"))"))
             banner.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(banner)
             NSLayoutConstraint.activate([
@@ -638,7 +669,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 gameView.topAnchor.constraint(equalTo: container.topAnchor),
                 gameView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             ])
-            let banner = BannerView(text: "头动看四周 · R 重置 · ESC 退出")
+            let banner = BannerView(text: L10n.s("头动看四周 · R 重置 · \(L10n.s("ESC 退出"))"))
             banner.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(banner)
             NSLayoutConstraint.activate([
@@ -670,7 +701,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 headView.topAnchor.constraint(equalTo: container.topAnchor),
                 headView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             ])
-            let banner = BannerView(text: "转头约 180° 看背面 · R 重置 · ESC 退出")
+            let banner = BannerView(text: L10n.s("转头约 180° 看背面 · R 重置 · \(L10n.s("ESC 退出"))"))
             banner.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(banner)
             NSLayoutConstraint.activate([
@@ -724,9 +755,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 guard let self, self.castWindow != nil else { return }
                 if RokidControl.setDisplayMode(RokidControl.modeHalfSBS) {
                     self.didAuto3D = true
-                    self.hintLabel?.stringValue = "已自动切到 SBS 3D；停止投屏会自动回 2D。"
+                    self.hintLabel?.stringValue = L10n.s("已自动切到 SBS 3D；停止投屏会自动回 2D。")
                 } else {
-                    self.hintLabel?.stringValue = "自动切 3D 失败，请长按亮度键约 2 秒。"
+                    self.hintLabel?.stringValue = L10n.s("自动切 3D 失败，请长按亮度键约 2 秒。")
                 }
             }
         }
@@ -750,7 +781,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             if event.keyCode == 15, let tracker = self?.headTracker {
                 tracker.recenter()
-                self?.hintLabel?.stringValue = "视角已重置。"
+                self?.hintLabel?.stringValue = L10n.s("视角已重置。")
                 return nil
             }
             return event
@@ -812,7 +843,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let plus = NSButton(title: "+", target: self, action: #selector(increaseStrengthAction))
         plus.bezelStyle = .rounded
         plus.frame = NSRect(x: 36, y: 3, width: 30, height: 30)
-        let exit = NSButton(title: "退出 3D (ESC)", target: self, action: #selector(stopCastAction))
+        let exit = NSButton(title: L10n.s("退出 3D (ESC)"), target: self, action: #selector(stopCastAction))
         exit.bezelStyle = .rounded
         exit.frame = NSRect(x: 72, y: 3, width: 158, height: 30)
         let container = NSView(frame: NSRect(x: 0, y: 0, width: 234, height: 36))
@@ -853,9 +884,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func reset2DAction() {
         if RokidControl.setDisplayMode(RokidControl.mode2D) {
             didAuto3D = false
-            hintLabel?.stringValue = "已切回 2D。"
+            hintLabel?.stringValue = L10n.s("已切回 2D。")
         } else {
-            hintLabel?.stringValue = "切回 2D 失败，请长按亮度键。"
+            hintLabel?.stringValue = L10n.s("切回 2D 失败，请长按亮度键。")
         }
     }
 
@@ -907,7 +938,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func updateCastState(_ casting: Bool) {
         guard startButton != nil else { return }
-        startButton.title = casting ? "重新投屏" : "开始投屏"
+        startButton.title = casting ? L10n.s("重新投屏") : L10n.s("开始投屏")
         stopButton.isEnabled = casting
     }
 
@@ -1001,10 +1032,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func showScreenPermissionAlert() {
         let alert = NSAlert()
-        alert.messageText = "需要屏幕录制权限"
-        alert.informativeText = "系统设置 → 隐私与安全性 → 屏幕录制，勾选 RokidCast（或启动它的终端），然后重试。"
-        alert.addButton(withTitle: "打开设置")
-        alert.addButton(withTitle: "取消")
+        alert.messageText = L10n.s("需要屏幕录制权限")
+        alert.informativeText = L10n.s("系统设置 → 隐私与安全性 → 屏幕录制，勾选 RokidCast（或启动它的终端），然后重试。")
+        alert.addButton(withTitle: L10n.s("打开设置"))
+        alert.addButton(withTitle: L10n.s("取消"))
         if alert.runModal() == .alertFirstButtonReturn {
             NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
         }
@@ -1014,7 +1045,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let alert = NSAlert()
         alert.messageText = title
         alert.informativeText = message
-        alert.addButton(withTitle: "好")
+        alert.addButton(withTitle: L10n.s("好"))
         alert.runModal()
     }
 }

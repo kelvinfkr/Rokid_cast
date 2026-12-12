@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="RokidCast icon">
+</p>
+
 # RokidCast
 
 **English** | [简体中文](README.zh.md)
@@ -36,6 +40,7 @@ IMU head tracking, real-time depth 2D→3D, and turning your whole screen into 3
 - Resolution switching (1080p / 900p / 720p).
 - `[` / `]` adjust stereo strength, `R` reset view, `ESC` / `⌘.` stop.
 - Head tracking from the glasses' LSM6DSR IMU (HID report 17).
+- Bilingual UI: System / 中文 / English.
 
 ## Screenshots
 
@@ -125,6 +130,11 @@ Protocol details: [docs/PROTOCOL.md](docs/PROTOCOL.md).
 - Depth-based 3D is 2.5D: disocclusion edges stretch and small text softens.
 - Single-display screen 3D is view-only.
 - Depth model CC-BY-NC-4.0 (non-commercial); code MIT.
+
+## Authors
+
+- Kairui Feng (SII)
+- Mask Yuan (SII)
 
 ## License
 

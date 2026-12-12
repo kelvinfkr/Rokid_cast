@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="RokidCast 图标">
+</p>
+
 # RokidCast
 
 [English](README.md) | **简体中文**
@@ -35,6 +39,7 @@ RokidCast 是 macOS 上的 **Rokid Max 空间 3D 工具箱**：投屏、左右�
 - 分辨率切换（1080p / 900p / 720p）
 - `[` / `]` 调立体强度，`R` 重置视角，`ESC` / `⌘.` 退出
 - 头部追踪来自眼镜里的 LSM6DSR IMU（HID report 17）
+- 界面中英双语：跟随系统 / 中文 / English
 
 ## 截图
 
@@ -122,6 +127,11 @@ RokidCast 会抓 Mac 屏、投到眼镜；你在 Mac 屏上正常用触控板和
 - 深度转 3D 是 2.5D：遮挡边缘会拉伸，小字会变软
 - 单屏屏幕 3D 只能看，不能准确点
 - 深度模型 CC-BY-NC-4.0（非商业）；代码 MIT
+
+## 作者
+
+- 冯恺睿 Kairui Feng（SII）
+- Mask Yuan（SII）
 
 ## 许可
 

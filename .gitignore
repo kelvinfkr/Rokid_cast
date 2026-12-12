@@ -7,3 +7,4 @@ Samples/real-animals-sbs.mp4
 *.o
 *.dSYM/
 build/
+AppIcon.iconset/

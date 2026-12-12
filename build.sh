@@ -17,6 +17,9 @@ clang -O2 -o "$APP/Contents/Resources/rokid3d" Sources/RokidCast/rokid3d.c \
     -framework IOKit -framework CoreFoundation
 
 cp Info.plist "$APP/Contents/Info.plist"
+if [ -f "Resources/AppIcon.icns" ]; then
+    cp "Resources/AppIcon.icns" "$APP/Contents/Resources/"
+fi
 if [ -d "Resources/DepthAnythingV2Small.mlmodelc" ]; then
     cp -R Resources/DepthAnythingV2Small.mlmodelc "$APP/Contents/Resources/"
 else
