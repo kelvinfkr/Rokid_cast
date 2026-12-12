@@ -1,0 +1,9 @@
+.DS_Store
+RokidCast.app/
+Resources/*.mlmodelc/
+Samples/bbb-depth-sbs.mp4
+Samples/bbb-depth-still.png
+Samples/real-animals-sbs.mp4
+*.o
+*.dSYM/
+build/

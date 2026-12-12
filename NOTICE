@@ -1,0 +1,23 @@
+RokidCast — third-party notices
+
+1. Depth Anything V2 Small (Core ML conversion)
+   - Model: https://huggingface.co/mrgnw/depth-anything-v2-coreml
+   - Original: https://github.com/DepthAnything/Depth-Anything-V2
+   - Licence: CC-BY-NC-4.0 (non-commercial use only).
+   - The model is NOT included in this repository. Fetch it with
+     ./scripts/fetch-depth-model.sh if you accept the licence.
+
+2. Display-mode / IMU protocol reference
+   - https://github.com/badicsalex/ar-drivers-rs (MIT)
+   - Void Computing AR-glasses reverse-engineering write-ups.
+   - Only protocol facts were used; no code copied.
+
+3. Big Buck Bunny (Samples/bbb-2d.mp4)
+   - © Blender Foundation, CC-BY 3.0.
+   - https://peach.blender.org
+
+4. Sample video Samples/real-animals-sbs.mp4 is NOT distributed with this
+   repository (third-party news footage). Supply your own SBS videos.
+
+5. "Rokid" and "Rokid Max" are trademarks of Rokid Corporation Ltd.
+   This project is unofficial and not affiliated with or endorsed by Rokid.
